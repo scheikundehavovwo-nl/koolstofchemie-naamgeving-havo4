@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naamgeving koolstofchemie · havo 4</title>
+<style>
+  :root{
+    --ink:#12241d; --muted:#5b6f68; --line:#dce6e1;
+    --bg:#f2f6f4; --card:#ffffff; --accent:#0e6b52; --accent-soft:#e4f1ec;
+    --good:#15803d; --good-soft:#e7f6ec; --bad:#b91c1c; --bad-soft:#fdecec;
+    --warn:#a35a07; --warn-soft:#fdf2e3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:20px 16px 64px}
+  a{color:var(--accent)}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#0e6b52,#0a4f3d);color:#eaf6f1;border-radius:20px;padding:26px 24px 24px}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:5px 10px;border-radius:999px}
+  .hero h1{margin:12px 0 8px;font-size:clamp(24px,5vw,34px);line-height:1.15}
+  .hero p.lead{margin:0;max-width:62ch;color:#d3e9e0;font-size:15px}
+  .herob{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  button{font:inherit;cursor:pointer}
+  .primary{background:#ffffff;color:#0c5b45;border:0;border-radius:12px;padding:11px 18px;font-weight:650}
+  .primary:hover{background:#eefaf5}
+  .ghost{display:inline-block;border:1px solid rgba(255,255,255,.45);color:#eaf6f1;border-radius:12px;padding:11px 18px;text-decoration:none;font-weight:600}
+  .ghost:hover{background:rgba(255,255,255,.12)}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 6px;scrollbar-width:thin}
+  .tabs button{flex:0 0 auto;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:9px 15px;font-weight:600;white-space:nowrap}
+  .tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .panel{display:none;animation:fade .18s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:.4}to{opacity:1}}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;margin-top:16px}
+  .card h2{margin:0 0 10px;font-size:19px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0 0 10px}
+  .small{font-size:13.5px;color:var(--muted)}
+  ul,ol{margin:0 0 6px;padding-left:20px}
+  li{margin:0 0 6px}
+
+  /* stappen */
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{counter-increment:s;position:relative;padding-left:42px;margin-bottom:14px}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .steps li b{display:block;margin-bottom:2px}
+  .prio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px;padding:0;list-style:none}
+  .prio li{display:flex;align-items:center;gap:8px}
+  .prio li span{background:var(--accent-soft);color:var(--accent);border-radius:9px;padding:6px 11px;font-weight:600;font-size:14px}
+  .prio li:not(:last-child)::after{content:"›";color:var(--muted);font-weight:700}
+
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  thead th{background:#f7faf8;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .tblwrap{overflow-x:auto}
+
+  /* uitleg-kaarten */
+  .cls{display:grid;gap:14px}
+  .cls .exrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+  .ex{border:1px dashed var(--line);border-radius:14px;padding:8px 8px 4px;background:#fcfefd}
+  .ex svg{display:block;width:100%;height:auto}
+  .ex .cap{text-align:center;font-weight:650;font-size:14px;padding:2px 0 6px}
+  .tip{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;color:#6b3c03}
+
+  svg line{stroke:#12241d;stroke-width:2.6;stroke-linecap:round}
+  svg text{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .cb{font-size:20px;font-weight:650;fill:#12241d}
+  .at{font-size:18px;font-weight:650;fill:#0d5c47}
+  .num{font-size:12.5px;font-weight:700;fill:#7a8b84;paint-order:stroke;stroke:#fff;stroke-width:3.5}
+
+  /* oefenen */
+  .qbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .modes{display:flex;flex-wrap:wrap;gap:8px}
+  .modes button{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px}
+  .modes button.active{background:var(--accent-soft);border-color:#bfe0d5;color:var(--accent)}
+  .score{font-size:14px;color:var(--muted)}
+  .score b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+  .chips button{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+  .chips button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .qhead{font-weight:650;font-size:16px;margin:12px 0 10px !important}
+  .qstruct{max-width:520px;margin:0 auto 14px}
+  .qstruct svg{width:100%;height:auto;display:block}
+  .nm-inline{background:var(--accent-soft);color:#0a5744;border-radius:7px;padding:1px 8px;font-weight:700;white-space:nowrap}
+  .opts{display:grid;gap:9px}
+  .opts.grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .opt{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-weight:600}
+  .opt:hover{border-color:#b6d5c9;background:#f8fdfa}
+  .opt .k{flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .opt.struct{display:block;padding:10px 8px 6px}
+  .opt.struct .k{margin-bottom:6px}
+  .opt.struct svg{width:100%;height:auto;display:block}
+  .opt.correct{border-color:var(--good);background:var(--good-soft)}
+  .opt.correct .k{background:var(--good);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt[disabled]{cursor:default}
+  .typebar{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .typebar input{flex:1 1 220px;font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .typebar input:focus{outline:2px solid #bfe0d5;border-color:#9bc9b8}
+  .typebar .primary{background:var(--accent);color:#fff}
+  .typebar .primary:hover{background:#0b5c46}
+  .verdict{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:650;display:none}
+  .verdict.ok{display:block;background:var(--good-soft);color:#0f5c2c;border:1px solid #bfe3cb}
+  .verdict.no{display:block;background:var(--bad-soft);color:#7f1d1d;border:1px solid #f0c4c4}
+  .verdict small{display:block;font-weight:500;color:inherit;opacity:.85;margin-top:4px}
+  .expl{display:grid;gap:16px;grid-template-columns:minmax(200px,260px) 1fr;margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:none}
+  .expl.show{display:grid}
+  .exsvg{background:#fcfefd;border:1px solid var(--line);border-radius:14px;padding:8px 6px}
+  .exsvg svg{width:100%;height:auto;display:block}
+  .exsvg .cap{text-align:center;font-size:12.5px;color:var(--muted);padding-top:2px}
+  .extext h4{margin:0 0 8px;font-size:15px}
+  .extext ul{padding-left:18px;font-size:14.5px}
+  .extext li b{font-weight:650}
+  @media (max-width:640px){
+    .expl.show{grid-template-columns:1fr}
+    .card{padding:16px 14px}
+  }
+  .nextrow{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .nextrow .primary{background:var(--accent);color:#fff}
+  .nextrow .primary:hover{background:#0b5c46}
+  .nextrow .plain{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:11px 16px;font-weight:600}
+
+  /* doc-opgaven */
+  .docitem{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fcfefd}
+  .docitem .head{display:flex;gap:10px;align-items:center;font-weight:650;margin-bottom:6px}
+  .docitem .head .ltr{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .docitem .body{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:10px}
+  .docitem.open .body{display:block}
+  .reveal{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 13px;font-weight:600;color:var(--accent);font-size:14px}
+  .reveal:hover{background:var(--accent-soft)}
+  .docitem svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+  .videobox{width:100%;aspect-ratio:16/9;background:#0f1f1a;border-radius:14px;overflow:hidden;margin:6px 0 10px}
+  .foot{text-align:center;color:var(--muted);font-size:13px;padding:22px 8px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge">havo 4 · scheikunde</div>
+    <h1>Naamgeving koolstofchemie</h1>
+    <p class="lead">Onvertakte alkanen, alkenen, carbonzuren, alkanolen, halogeenalkanen en alkaanaminen: stap voor stap systematisch benoemen, met de oefenopgaven uit je eigen document.</p>
+    <div class="herob">
+      <button class="primary" data-goto="oefenen">Direct oefenen</button>
+      <a class="ghost" href="https://www.youtube.com/watch?v=FQtvI_cetYo" target="_blank" rel="noopener">Uitlegfilmpje op YouTube ↗</a>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="stappen" class="active">Stappenplan</button>
+    <button data-tab="uitleg">Uitleg per stofklasse</button>
+    <button data-tab="oefenen">Oefenen</button>
+    <button data-tab="doc">Opgaven uit je document</button>
+    <button data-tab="video">Filmpje</button>
+  </nav>
+
+  <section class="panel active" id="tab-stappen">
+    <div class="card">
+      <h2>Zo bouw je een systematische naam</h2>
+      <ol class="steps">
+        <li><b>Herken de hoofdgroep</b>Kijk welke groep de uitgang bepaalt. De rest wordt voorvoegsel.</li>
+        <li><b>Bepaal de keten en de stam</b>Tel de koolstofatomen in de onvertakte keten: meth, eth, prop, but, pent, hex, hept, oct, non, dec.</li>
+        <li><b>Kies de uitgang</b>-aan (alkaan), -een (alkeen), -aanzuur (carbonzuur), -ol (alkanol), -amine (alkaanamine). Halogenen zijn altijd voorvoegsel.</li>
+        <li><b>Nummer de keten</b>De hoofdgroep krijgt het laagste nummer. Is dat in beide richtingen gelijk, dan krijgt de substituent het laagste nummer.</li>
+        <li><b>Zet de naam in elkaar</b>Voorvoegsels op alfabetische volgorde, met de nummers ervóór; alles aan elkaar vast.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2>Volgorde van de hoofdgroepen</h2>
+      <p class="small">Staan er meerdere soorten groepen in één molecuul, dan bepaalt de groep die hier het hoogst staat de uitgang. De andere groepen worden voorvoegsel.</p>
+      <ul class="prio">
+        <li><span>carbonzuur</span></li>
+        <li><span>alkanol</span></li>
+        <li><span>alkaanamine</span></li>
+        <li><span>alkeen</span></li>
+        <li><span>halogeen</span></li>
+      </ul>
+      <p class="small">Voorbeeld: chloor + dubbele binding → <span class="nm-inline">3-chloorbut-1-een</span> (halogeen is voorvoegsel, de dubbele binding levert de uitgang).</p>
+    </div>
+
+    <div class="card">
+      <h2>Stammen en uitgangen</h2>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>Aantal C</th><th>Stam</th><th>Alkaan</th><th>Alkeen (1 dubbele)</th><th>Carbonzuur</th><th>Alkanol</th><th>Alkaanamine</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>meth</td><td>methaan</td><td>—</td><td>methaanzuur</td><td>—</td><td>—</td></tr>
+            <tr><td>2</td><td>eth</td><td>ethaan</td><td>etheen</td><td>ethaanzuur</td><td>ethaan-1-ol</td><td>ethaan-1-amine</td></tr>
+            <tr><td>3</td><td>prop</td><td>propaan</td><td>prop-1-een</td><td>propaanzuur</td><td>propaan-2-ol</td><td>propaan-1-amine</td></tr>
+            <tr><td>4</td><td>but</td><td>butaan</td><td>but-1-een</td><td>butaanzuur</td><td>butaan-1-ol</td><td>butaan-1-amine</td></tr>
+            <tr><td>5</td><td>pent</td><td>pentaan</td><td>pent-1-een</td><td>pentaanzuur</td><td>pentaan-2-ol</td><td>pentaan-1-amine</td></tr>
+            <tr><td>6</td><td>hex</td><td>hexaan</td><td>hex-1-een</td><td>hexaanzuur</td><td>hexaan-1-ol</td><td>hexaan-1-amine</td></tr>
+            <tr><td>7</td><td>hept</td><td>heptaan</td><td>hept-1-een</td><td>heptaanzuur</td><td>heptaan-1-ol</td><td>heptaan-1-amine</td></tr>
+            <tr><td>8</td><td>oct</td><td>octaan</td><td>oct-1-een</td><td>octaanzuur</td><td>octaan-1-ol</td><td>octaan-1-amine</td></tr>
+            <tr><td>9</td><td>non</td><td>nonaan</td><td>non-1-een</td><td>nonaanzuur</td><td>nonaan-1-ol</td><td>nonaan-1-amine</td></tr>
+            <tr><td>10</td><td>dec</td><td>decaan</td><td>dec-1-een</td><td>decaanzuur</td><td>decaan-1-ol</td><td>decaan-1-amine</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:10px">De voorbeelden in de tabel staan in de schrijfwijze van je oefendocument: <span class="nm-inline">butaan-1,3-diol</span>, <span class="nm-inline">pentaan-1,3-dieen</span>, <span class="nm-inline">3-chloorbut-1-een</span>.</p>
+    </div>
+
+    <div class="card">
+      <h2>Veelgemaakte fouten</h2>
+      <ul>
+        <li><b>De -aan- vergeten.</b> Bij <i>-ol</i>, <i>-amine</i> en <i>-dieen</i> blijft de stam op -aan-: <span class="nm-inline">butaan-1,3-diol</span>, niet <i>but-1,3-diol</i>.</li>
+        <li><b>Ethaan-2-ol bestaat niet.</b> Nummer zo dat de OH-groep het laagste nummer krijgt: <span class="nm-inline">ethaan-1-ol</span>, <span class="nm-inline">propaan-2-ol</span>.</li>
+        <li><b>Nummers horen vóór het voorvoegsel.</b> <span class="nm-inline">2,2-dibroompentaan</span>, niet <i>dibroompentaan-2,2</i>.</li>
+        <li><b>Nummer de dubbele binding.</b> <span class="nm-inline">but-1-een</span> heeft de dubbele binding tussen C1 en C2.</li>
+        <li><b>Bij methaan geen nummers.</b> <span class="nm-inline">chloormethaan</span> en <span class="nm-inline">dibroommethaan</span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-uitleg">
+    <div id="uitlegHost"></div>
+  </section>
+
+  <section class="panel" id="tab-oefenen">
+    <div class="card">
+      <div class="qbar">
+        <div class="modes" id="modes">
+          <button data-mode="mc-naam" class="active">Naam bij structuur</button>
+          <button data-mode="mc-struct">Structuur bij naam</button>
+          <button data-mode="type">Zelf typen</button>
+        </div>
+        <div class="score" id="score">Goed <b>0</b> / 0 · reeks <b>0</b></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p class="qhead" style="margin-bottom:2px">Kies een stofklasse hierboven en oefen.</p>
+      <div id="qbox"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="expl" id="expl"></div>
+      <div class="nextrow">
+        <button class="primary" id="nextbtn">Volgende opgave</button>
+        <button class="plain" id="resetbtn">Score op nul</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-doc">
+    <div class="card">
+      <h2>Opgave 1 · Geef de naam bij de structuurformule</h2>
+      <p class="small">Dit zijn de acht structuren uit je oefendocument. Bedenk eerst zelf de naam en open daarna het antwoord.</p>
+      <div id="opg1" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Opgave 2 · Teken de structuur bij de naam</h2>
+      <p class="small">Zes namen uit je document. Teken ze zelf en controleer daarna met de structuurformule.</p>
+      <div id="opg2" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Zo staat het in je document</h2>
+      <p class="small">De antwoorden hierboven zijn de antwoorden uit het oefendocument: propaanzuur · butaan-1,3-diol · 2,2-dibroompentaan · propaan-1-amine · 3-chloorbut-1-een · pentaan-1,3-dieen · 2,3-dibroompentaan-1-ol · 1,2,3-trichloorbutaan.</p>
+      <p class="small">De uitleg in dat document begint met het <a href="https://www.youtube.com/watch?v=FQtvI_cetYo" target="_blank" rel="noopener">uitlegfilmpje naamgeving</a>.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="tab-video">
+    <div class="card">
+      <h2>Uitlegfilmpje naamgeving</h2>
+      <p class="small">Dit filmpje staat het bovenaan je oefendocument.</p>
+      <div class="videobox" data-gp-video="https://www.youtube.com/watch?v=FQtvI_cetYo"></div>
+      <p class="small">Werkt de speler hier niet? <a href="https://www.youtube.com/watch?v=FQtvI_cetYo" target="_blank" rel="noopener">Open het filmpje op YouTube ↗</a></p>
+    </div>
+  </section>
+
+  <p class="foot">Oefenstof voor havo 4: systematische naamgeving van onvertakte koolstofverbindingen.</p>
+</div>
+
+<script>
+/* ============================================================
+   1. DE NAAMGEVINGSENGINE
+   ============================================================ */
+var STEM=['meth','eth','prop','but','pent','hex','hept','oct','non','dec'];
+var HAL=['broom','chloor','fluoor','jood'];
+var HALX={broom:'Br',chloor:'Cl',fluoor:'F',jood:'I'};
+var MULT=[null,'','di','tri','tetra'];
+
+function M(o){return Object.assign({n:1,db:[],hal:[],oh:[],nh2:[],acid:false},o||{});}
+function cp(m){return JSON.parse(JSON.stringify(m));}
+function num(a,b){return a-b;}
+
+function mainGroup(m){
+  if(m.acid)return 'acid';
+  if(m.oh.length)return 'ol';
+  if(m.nh2.length)return 'amine';
+  if(m.db.length)return 'een';
+  return 'aan';
+}
+function classLabel(m){
+  return {acid:'carbonzuur',ol:'alkanol',amine:'alkaanamine',een:'alkeen',aan:(m.hal.length?'halogeenalkaan':'alkaan')}[mainGroup(m)];
+}
+function classes(m){
+  var c=[classLabel(m)];
+  if(m.hal.length && c.indexOf('halogeenalkaan')<0)c.push('halogeenalkaan');
+  return c;
+}
+
+function valid(m){
+  var n=m.n,i;
+  if(n<1||n>10)return false;
+  if(n===1&&(m.oh.length||m.nh2.length||m.db.length))return false;
+  var inRange=function(x){return x>=0&&x<n;};
+  if(m.hal.some(function(h){return !inRange(h[0]);}))return false;
+  if(m.oh.some(function(x){return !inRange(x);}))return false;
+  if(m.nh2.some(function(x){return !inRange(x);}))return false;
+  if(m.db.some(function(k){return k<0||k>=n-1;}))return false;
+  if(m.acid&&(m.oh.length||m.nh2.length))return false;
+  if(m.acid&&m.hal.some(function(h){return h[0]===0;}))return false;
+  for(i=0;i<n;i++){
+    var used=0;
+    if(i>0)used+=m.db.indexOf(i-1)>=0?2:1;
+    if(i<n-1)used+=m.db.indexOf(i)>=0?2:1;
+    used+=m.hal.filter(function(h){return h[0]===i;}).length;
+    used+=m.oh.filter(function(x){return x===i;}).length;
+    used+=m.nh2.filter(function(x){return x===i;}).length;
+    if(m.acid&&i===0)used+=3;
+    if(used>4)return false;
+    if(m.oh.filter(function(x){return x===i;}).length>1)return false;
+    if(m.nh2.filter(function(x){return x===i;}).length>1)return false;
+  }
+  return true;
+}
+
+/* sleutel: [hoofdgroep-locanten, alle substituent-locanten, halogeenlocanten per soort] */
+function keyFor(m,d){
+  var n=m.n,g=mainGroup(m),f=function(i){return d===0?i+1:n-i;};
+  var main=[];
+  if(g==='acid')main=[1];
+  else if(g==='ol')main=m.oh.map(f).sort(num);
+  else if(g==='amine')main=m.nh2.map(f).sort(num);
+  else if(g==='een')main=m.db.map(function(k){return Math.min(f(k),f(k+1));}).sort(num);
+  var subs=m.hal.map(function(h){return f(h[0]);}).concat(m.oh.map(f),m.nh2.map(f)).sort(num);
+  var hf=[];
+  HAL.forEach(function(h){
+    m.hal.filter(function(x){return x[1]===h;}).map(function(x){return f(x[0]);}).sort(num).forEach(function(v){hf.push(v);});
+  });
+  return [main,subs,hf];
+}
+function cmpSeq(a,b){
+  var L=Math.min(a.length,b.length),i;
+  for(i=0;i<L;i++){
+    var x=a[i],y=b[i],c;
+    if(Array.isArray(x)&&Array.isArray(y))c=cmpSeq(x,y);
+    else c=(x===y)?0:(x<y?-1:1);
+    if(c!==0)return c;
+  }
+  return a.length===b.length?0:(a.length<b.length?-1:1);
+}
+function dirOf(m){
+  if(m.acid)return 0;
+  return cmpSeq(keyFor(m,0),keyFor(m,1))<=0?0:1;
+}
+
+/* delen van de naam: voorvoegselblokken, stam, rest */
+function parts(m,d){
+  var n=m.n,g=mainGroup(m),stem=STEM[n-1];
+  var f=function(i){return d===0?i+1:n-i;};
+  var blocks=[];
+  HAL.forEach(function(h){
+    var ls=m.hal.filter(function(x){return x[1]===h;}).map(function(x){return f(x[0]);}).sort(num);
+    if(!ls.length)return;
+    if(n===1)blocks.push(MULT[ls.length]+h);
+    else blocks.push(ls.join(',')+'-'+MULT[ls.length]+h);
+  });
+  var rest;
+  if(g==='aan')rest='aan';
+  else if(g==='acid')rest='aanzuur';
+  else if(g==='ol'){
+    var lo=m.oh.map(f).sort(num);
+    rest='aan-'+lo.join(',')+'-'+MULT[lo.length]+'ol';
+  }
+  else if(g==='amine'){
+    var la=m.nh2.map(f).sort(num);
+    rest='aan-'+la.join(',')+'-'+MULT[la.length]+'amine';
+  }
+  else{
+    var ld=m.db.map(function(k){return Math.min(f(k),f(k+1));}).sort(num);
+    if(ld.length===1)rest=(n===2)?'een':('-'+ld[0]+'-een');
+    else rest='aan-'+ld.join(',')+'-'+MULT[ld.length]+'een';
+  }
+  return {blocks:blocks,stem:stem,rest:rest,n1:(n===1)};
+}
+/* schrijfwijze van het oefendocument: 2,3-dibroompentaan-1-ol, 3-chloorbut-1-een */
+function nameTyped(m,d,hyph){
+  if(d===undefined)d=dirOf(m);
+  var p=parts(m,d);
+  var pre=p.blocks.join(p.n1?'':'-');
+  if(hyph&&!p.n1&&p.blocks.length)pre+='-';
+  return pre+p.stem+p.rest;
+}
+function nameOf(m){return nameTyped(m,undefined,false);}
+
+function norm(s){
+  return String(s).toLowerCase().replace(/[\s\u2010-\u2015\-_.'’]/g,'');
+}
+function accepts(m){
+  var set={};
+  set[norm(nameTyped(m,dirOf(m),false))]=1;
+  set[norm(nameTyped(m,dirOf(m),true))]=1;
+  if(m.n===2&&m.db.length===1&&!m.hal.length&&!m.oh.length&&!m.nh2.length&&!m.acid){
+    set['etheen']=1; set[norm('eth-1-een')]=1;
+  }
+  return set;
+}
+
+/* ============================================================
+   2. STRUCTUURFORMULE ALS SVG
+   ============================================================ */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function svgFor(m,opts){
+  opts=opts||{};
+  var n=m.n,dx=72,x0=62,y0=104,H=214;
+  var W=x0*2+(n-1)*dx;
+  var i,t;
+  var subs=[];
+  for(i=0;i<n;i++)subs.push([]);
+  m.hal.forEach(function(h){subs[h[0]].push({label:HALX[h[1]],dbl:false});});
+  m.oh.forEach(function(p){subs[p].push({label:'OH',dbl:false});});
+  m.nh2.forEach(function(p){subs[p].push({label:'NH\u2082',dbl:false});});
+  if(m.acid){subs[0].push({label:'O',dbl:true});subs[0].push({label:'OH',dbl:false});}
+
+  var xs=[],lab=[];
+  for(i=0;i<n;i++)xs.push(x0+i*dx);
+  for(i=0;i<n;i++){
+    var used=0;
+    if(i>0)used+=m.db.indexOf(i-1)>=0?2:1;
+    if(i<n-1)used+=m.db.indexOf(i)>=0?2:1;
+    used+=subs[i].length+(m.acid&&i===0?1:0);
+    var h=4-used;
+    lab.push(h>=4?'CH\u2084':h===3?'CH\u2083':h===2?'CH\u2082':h===1?'CH':'C');
+  }
+
+  var P=[];
+  /* ketenbindingen */
+  for(i=0;i<n-1;i++){
+    var x1=xs[i]+20,x2=xs[i+1]-20;
+    if(m.db.indexOf(i)>=0){
+      P.push('<line x1="'+x1+'" y1="'+(y0-4)+'" x2="'+x2+'" y2="'+(y0-4)+'"/>');
+      P.push('<line x1="'+x1+'" y1="'+(y0+4)+'" x2="'+x2+'" y2="'+(y0+4)+'"/>');
+    } else {
+      P.push('<line x1="'+x1+'" y1="'+y0+'" x2="'+x2+'" y2="'+y0+'"/>');
+    }
+  }
+  /* groepen aan de keten */
+  for(i=0;i<n;i++){
+    var pref=(i%2===0)?-1:1;
+    for(var k=0;k<subs[i].length;k++){
+      var s=subs[i][k];
+      var side=(k%2===0)?pref:-pref;
+      var off=(k>=2)?((k%2===0)?26:-26):0;
+      var x=xs[i]+off;
+      var ya=y0+side*18, yb=y0+side*44;
+      if(s.dbl){
+        P.push('<line x1="'+(x-4)+'" y1="'+ya+'" x2="'+(x-4)+'" y2="'+yb+'"/>');
+        P.push('<line x1="'+(x+4)+'" y1="'+ya+'" x2="'+(x+4)+'" y2="'+yb+'"/>');
+      } else {
+        P.push('<line x1="'+x+'" y1="'+ya+'" x2="'+x+'" y2="'+yb+'"/>');
+      }
+      P.push('<text class="at" x="'+x+'" y="'+(y0+side*62)+'" text-anchor="middle" dominant-baseline="middle">'+s.label+'</text>');
+    }
+  }
+  /* koolstofatomen */
+  for(i=0;i<n;i++){
+    P.push('<text class="cb" x="'+xs[i]+'" y="'+y0+'" text-anchor="middle" dominant-baseline="middle">'+lab[i]+'</text>');
+  }
+  /* nummering */
+  if(opts.numbers){
+    var d=(opts.dir===undefined)?dirOf(m):opts.dir;
+    for(i=0;i<n;i++){
+      var loc=(d===0)?i+1:n-i;
+      P.push('<text class="num" x="'+(xs[i]+23)+'" y="'+(y0-21)+'" text-anchor="middle">'+loc+'</text>');
+    }
+  }
+  var label=(opts.label===undefined)?'structuurformule':opts.label;
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+esc(label)+'">'+P.join('')+'</svg>';
+}
+
+/* ============================================================
+   3. OEFENBESTAND EN VARIANTEN
+   ============================================================ */
+var POOL=[
+  /* alkanen */
+  M({n:1}),M({n:2}),M({n:3}),M({n:4}),M({n:5}),M({n:6}),M({n:7}),
+  /* halogeenalkanen */
+  M({n:1,hal:[[0,'chloor']]}),M({n:3,hal:[[0,'chloor']]}),M({n:3,hal:[[1,'chloor']]}),
+  M({n:2,hal:[[0,'chloor'],[0,'chloor']]}),M({n:2,hal:[[0,'chloor'],[1,'chloor']]}),
+  M({n:3,hal:[[1,'broom'],[1,'broom']]}),M({n:5,hal:[[1,'broom'],[1,'broom']]}),
+  M({n:4,hal:[[0,'chloor'],[1,'chloor'],[2,'chloor']]}),M({n:4,hal:[[0,'jood']]}),
+  M({n:2,hal:[[0,'broom'],[1,'chloor']]}),M({n:3,hal:[[1,'fluoor']]}),M({n:5,hal:[[0,'chloor'],[0,'chloor']]}),
+  /* alkenen */
+  M({n:2,db:[0]}),M({n:3,db:[0]}),M({n:4,db:[0]}),M({n:4,db:[1]}),M({n:5,db:[1]}),M({n:6,db:[2]}),
+  M({n:5,db:[0,2]}),M({n:5,db:[0,3]}),M({n:4,db:[0,2]}),
+  M({n:4,db:[0],hal:[[2,'chloor']]}),M({n:4,db:[0],hal:[[1,'broom']]}),M({n:5,db:[0],hal:[[0,'chloor']]}),
+  /* carbonzuren */
+  M({n:1,acid:true}),M({n:2,acid:true}),M({n:3,acid:true}),M({n:4,acid:true}),M({n:5,acid:true}),M({n:6,acid:true}),
+  M({n:3,acid:true,hal:[[2,'chloor']]}),M({n:4,acid:true,hal:[[1,'broom']]}),
+  /* alkanolen */
+  M({n:2,oh:[0]}),M({n:3,oh:[0]}),M({n:3,oh:[1]}),M({n:4,oh:[0]}),M({n:4,oh:[1]}),
+  M({n:4,oh:[0,2]}),M({n:5,oh:[1]}),M({n:4,oh:[0,3]}),M({n:3,oh:[0,1,2]}),
+  M({n:5,oh:[0],hal:[[1,'broom'],[2,'broom']]}),M({n:2,oh:[0],hal:[[1,'chloor']]}),M({n:3,oh:[1],hal:[[0,'chloor']]}),
+  /* alkaanaminen */
+  M({n:2,nh2:[0]}),M({n:3,nh2:[0]}),M({n:3,nh2:[1]}),M({n:4,nh2:[0]}),M({n:4,nh2:[1]}),
+  M({n:6,nh2:[0,3]}),M({n:2,nh2:[0,1]}),M({n:5,nh2:[0]}),M({n:3,nh2:[0],hal:[[2,'broom']]})
+];
+
+var FALLBACK={
+  'methaan':['ethaan','methanol','methaanamine','methanal'],
+  'methaanzuur':['methanol','methanal','methaanamine','methaan-1-ol'],
+  'etheen':['ethaan','propaan','eth-1-een','methaan']
+};
+
+function shuffled(a){
+  var b=a.slice(),i,j,t;
+  for(i=b.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=b[i];b[i]=b[j];b[j]=t;}
+  return b;
+}
+
+/* geldige »verwante« moleculen: één ding veranderd */
+function mutants(m){
+  var out=[],n=m.n,i,j,k,c;
+  var push=function(x){if(valid(x))out.push(x);};
+
+  for(k=0;k<m.hal.length;k++){
+    var hpos=m.hal[k][0],htype=m.hal[k][1];
+    for(j=0;j<n;j++){
+      if(j===hpos||(m.acid&&j===0))continue;
+      c=cp(m);c.hal[k][0]=j;push(c);
+    }
+    HAL.forEach(function(t2){
+      if(t2===htype)return;
+      var c2=cp(m);c2.hal[k][1]=t2;push(c2);
+    });
+  }
+  for(k=0;k<m.oh.length;k++){
+    var opos=m.oh[k];
+    for(j=0;j<n;j++){if(j===opos||(m.acid&&j===0))continue;c=cp(m);c.oh[k]=j;push(c);}
+  }
+  for(k=0;k<m.nh2.length;k++){
+    var npos=m.nh2[k];
+    for(j=0;j<n;j++){if(j===npos||(m.acid&&j===0))continue;c=cp(m);c.nh2[k]=j;push(c);}
+  }
+  for(k=0;k<m.db.length;k++){
+    var dpos=m.db[k];
+    for(j=0;j<n-1;j++){
+      if(m.db.indexOf(j)>=0||(m.acid&&j===0))continue;
+      c=cp(m);c.db[k]=j;push(c);
+    }
+  }
+  [n+1,n-1].forEach(function(nn){if(nn>=1){var c3=cp(m);c3.n=nn;push(c3);}});
+  /* groep erbij */
+  for(j=0;j<n;j++){c=cp(m);c.oh.push(j);push(c);}
+  for(j=0;j<n;j++){c=cp(m);c.nh2.push(j);push(c);}
+  for(j=0;j<n;j++)HAL.forEach(function(t){c=cp(m);c.hal.push([j,t]);push(c);});
+  for(j=0;j<n-1;j++){c=cp(m);c.db.push(j);push(c);}
+  /* groep eraf */
+  for(k=0;k<m.hal.length;k++){c=cp(m);c.hal.splice(k,1);push(c);}
+  for(k=0;k<m.oh.length;k++){c=cp(m);c.oh.splice(k,1);push(c);}
+  for(k=0;k<m.nh2.length;k++){c=cp(m);c.nh2.splice(k,1);push(c);}
+  if(m.db.length){c=cp(m);c.db=[];push(c);}
+  if(m.acid){c=cp(m);c.acid=false;c.oh=[0];push(c);}
+  return out;
+}
+
+function distractorNames(m,k){
+  k=k||3;
+  var corr=nameOf(m),seen={},out=[];
+  seen[norm(corr)]=1;
+  var cands=shuffled(mutants(m));
+  for(var i=0;i<cands.length&&out.length<k+4;i++){
+    var nm=nameOf(cands[i]);
+    if(seen[norm(nm)])continue;
+    seen[norm(nm)]=1;out.push(nm);
+  }
+  if(out.length<k){
+    (FALLBACK[corr]||[]).forEach(function(nm){
+      if(out.length<k && !seen[norm(nm)]){seen[norm(nm)]=1;out.push(nm);}
+    });
+  }
+  return out.slice(0,k);
+}
+function distractorMols(m,k){
+  k=k||3;
+  var corr=nameOf(m),seen={},out=[];
+  seen[norm(corr)]=1;
+  var cands=shuffled(mutants(m));
+  for(var i=0;i<cands.length&&out.length<k+4;i++){
+    var nm=nameOf(cands[i]);
+    if(seen[norm(nm)])continue;
+    seen[norm(nm)]=1;out.push(cands[i]);
+  }
+  if(out.length<k){
+    POOL.forEach(function(p){
+      if(out.length>=k)return;
+      var nm=nameOf(p);
+      if(seen[norm(nm)])return;
+      seen[norm(nm)]=1;out.push(p);
+    });
+  }
+  return out.slice(0,k);
+}
+
+/* ============================================================
+   4. UITLEG IN STAPPEN (bij elke opgave)
+   ============================================================ */
+function stepsHTML(m){
+  var n=m.n,g=mainGroup(m),d=dirOf(m),L=[];
+  var f=function(i){return d===0?i+1:n-i;};
+  L.push('<b>Stam:</b> '+n+' koolstof'+(n===1?'atoom':'atomen')+' → <i>'+STEM[n-1]+'</i>.');
+  if(g==='aan')L.push('<b>Uitgang:</b> geen dubbele binding en geen bijzondere groep → <i>-aan</i>.');
+  if(g==='acid')L.push('<b>Hoofdgroep:</b> de carboxylgroep (-COOH) → uitgang <i>-aanzuur</i>. Die groep staat altijd op C1 en krijgt dus geen nummer.');
+  if(g==='ol'){
+    var lo=m.oh.map(f).sort(num);
+    L.push('<b>Hoofdgroep:</b> '+(lo.length>1?'de OH-groepen':'de OH-groep')+' op C'+lo.join(' en C')+' → <i>-aan-'+lo.join(',')+'-'+MULT[lo.length]+'ol</i>. De stam houdt <i>-aan-</i>, want er is geen dubbele binding.');
+  }
+  if(g==='amine'){
+    var la=m.nh2.map(f).sort(num);
+    L.push('<b>Hoofdgroep:</b> '+(la.length>1?'de NH\u2082-groepen':'de NH\u2082-groep')+' op C'+la.join(' en C')+' → <i>-aan-'+la.join(',')+'-'+MULT[la.length]+'amine</i>.');
+  }
+  if(g==='een'){
+    if(n===2){
+      L.push('<b>Dubbele binding:</b> twee koolstofatomen met een dubbele binding → <i>etheen</i>, zonder nummer.');
+    } else if(m.db.length===1){
+      var k=m.db[0],a=Math.min(f(k),f(k+1)),b=Math.max(f(k),f(k+1));
+      L.push('<b>Dubbele binding:</b> tussen C'+a+' en C'+b+' → <i>'+'-'+a+'-een</i>.');
+    } else {
+      var parts2=m.db.map(function(kk){return Math.min(f(kk),f(kk+1));}).sort(num);
+      var paren=m.db.map(function(kk){return 'C'+Math.min(f(kk),f(kk+1))+'=C'+Math.max(f(kk),f(kk+1));});
+      L.push('<b>Dubbele bindingen:</b> '+paren.join(' en ')+' → <i>-aan-'+parts2.join(',')+'-'+MULT[parts2.length]+'een</i>.');
+    }
+  }
+  if(g==='acid'){
+    L.push('<b>Nummeren:</b> de carboxylgroep is C1; nummer van daaruit verder door de keten.');
+  } else if(n>1){
+    var k0=keyFor(m,0),k1=keyFor(m,1);
+    if(cmpSeq(k0,k1)===0){
+      L.push('<b>Nummeren:</b> de structuur is symmetrisch: linksom en rechtsom geven dezelfde naam.');
+    } else {
+      var why=(cmpSeq(k0[0],k1[0])!==0)
+        ? 'de hoofdgroep moet het laagste nummer krijgen'
+        : 'de hoofdgroep heeft in beide richtingen hetzelfde nummer, dus de substituent moet het laagste nummer krijgen';
+      L.push('<b>Nummeren:</b> van '+(d===0?'links':'rechts')+' (C1 = '+(d===0?'links':'rechts')+'), omdat '+why+'.');
+    }
+  }
+  if(m.hal.length){
+    var bits=[];
+    HAL.forEach(function(h){
+      var ls=m.hal.filter(function(x){return x[1]===h;}).map(function(x){return f(x[0]);}).sort(num);
+      if(!ls.length)return;
+      bits.push(MULT[ls.length]+h+(n===1?'':' op C'+ls.join(' en C')));
+    });
+    L.push('<b>Voorvoegsels:</b> '+bits.join(', ')+'. Meerdere soorten halogeen staan op alfabetische volgorde: broom, chloor, fluoor, jood.');
+  }
+  if(n===1&&(m.hal.length||m.acid))L.push('<b>Let op:</b> bij methaan zijn er geen nummers nodig.');
+  L.push('<b>Naam:</b> <span class="nm-inline">'+esc(nameOf(m))+'</span>');
+  return L.map(function(x){return '<li>'+x+'</li>';}).join('');
+}
+
+function explHTML(m){
+  return '<div class="exsvg">'+svgFor(m,{numbers:true})+'<div class="cap">nummering van de keten</div></div>'+
+    '<div class="extext"><h4>Goede naam: <span class="nm-inline">'+esc(nameOf(m))+'</span></h4>'+
+    '<ul>'+stepsHTML(m)+'</ul></div>';
+}
+
+/* ============================================================
+   5. TABS
+   ============================================================ */
+var tabs=document.getElementById('tabs');
+tabs.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-tab]');
+  if(!b)return;
+  showTab(b.getAttribute('data-tab'));
+});
+function showTab(id){
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){
+    b.classList.toggle('active',b.getAttribute('data-tab')===id);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.panel'),function(p){
+    p.classList.toggle('active',p.id==='tab-'+id);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'),function(b){
+  b.addEventListener('click',function(){showTab(b.getAttribute('data-goto'));});
+});
+
+/* ============================================================
+   6. UITLEG PER STOFKLASSE
+   ============================================================ */
+var CLASSES=[
+  {
+    title:'Alkanen (onvertakt)',
+    sub:'Alleen C en H, alleen enkele bindingen.',
+    bullets:[
+      'Tel de koolstofatomen in de onvertakte keten: dat geeft de stam.',
+      'Achter de stam komt de uitgang <b>-aan</b>: methaan, ethaan, propaan, butaan, pentaan, hexaan.',
+      'Er zijn geen nummers en geen voorvoegsels nodig.',
+      'Op tentamen: een alkaan herken je aan CH\u2083-, CH\u2082- en CH-groepen zonder dubbele binding of andere groep.'
+    ],
+    ex:[M({n:4}),M({n:6})]
+  },
+  {
+    title:'Alkenen (onvertakt)',
+    sub:'Eén of meer dubbele bindingen; de rest enkel.',
+    bullets:[
+      'Eén dubbele binding → uitgang <b>-een</b>, met het nummer van de dubbele binding ervoor: <i>but-1-een</i>, <i>but-2-een</i>.',
+      'Nummer de keten vanaf de kant waar de dubbele binding het laagste nummer krijgt.',
+      'Twee dubbele bindingen → <b>-aan-1,3-dieen</b>: de stam houdt -aan- en er komt di- bij.',
+      'Bij etheen (2 C) hoort geen nummer: <i>etheen</i>.',
+      'Een halogeen erbij blijft voorvoegsel: <i>3-chloorbut-1-een</i>.'
+    ],
+    ex:[M({n:4,db:[0]}),M({n:5,db:[0,2]}),M({n:4,db:[0],hal:[[2,'chloor']]})]
+  },
+  {
+    title:'Carbonzuren',
+    sub:'De groep -COOH bepaalt de naam.',
+    bullets:[
+      'Hoofdgroep is -COOH → uitgang <b>-aanzuur</b>: methaanzuur, ethaanzuur, propaanzuur.',
+      'De carboxylgroep staat aan het eind van de keten en is altijd C1: hij krijgt geen nummer en er komen geen streepjes bij.',
+      'Andere groepen staan wel met nummer vooraan: <i>3-chloorpropaanzuur</i>, <i>2-broombutaanzuur</i>.',
+      'De C van -COOH telt mee in de keten: propaanzuur heeft 3 koolstofatomen.'
+    ],
+    ex:[M({n:3,acid:true}),M({n:3,acid:true,hal:[[2,'chloor']]})]
+  },
+  {
+    title:'Alkanolen',
+    sub:'Een of meer OH-groepen als hoofdgroep.',
+    bullets:[
+      'OH-groep → uitgang <b>-ol</b>, met het nummer van de C waar de OH aan zit: <i>propaan-2-ol</i>.',
+      'De OH-groep krijgt het laagste nummer: nummer vanaf de kant waar de OH het eerst komt.',
+      'Meer OH-groepen → di-, tri-: <i>butaan-1,3-diol</i>, <i>propaan-1,2,3-triol</i>.',
+      'Let op: de stam houdt -aan-, dus <i>butaan-1,3-diol</i> en niet <i>but-1,3-diol</i>.'
+    ],
+    ex:[M({n:3,oh:[1]}),M({n:4,oh:[0,2]}),M({n:5,oh:[0],hal:[[1,'broom'],[2,'broom']]})]
+  },
+  {
+    title:'Halogeenalkanen',
+    sub:'Broom, chloor, fluoor en jood als voorvoegsel.',
+    bullets:[
+      'Het halogeen is altijd voorvoegsel, met het nummer van de C waar het aan zit: <i>2-broompropaan</i>, <i>1-joodbutaan</i>.',
+      'Meerdere gelijke halogeengroepen → di-, tri-, tetra- met de nummers op een rij: <i>1,1-dichloorethaan</i>, <i>2,2-dibroompentaan</i>.',
+      'Verschillende halogeengroepen staan op alfabetische volgorde (broom, chloor, fluoor, jood): <i>1-broom-2-chloorethaan</i>.',
+      'Bij methaan (1 C) zijn er geen nummers: <i>chloormethaan</i>, <i>dibroommethaan</i>.'
+    ],
+    ex:[M({n:3,hal:[[1,'broom']]}),M({n:5,hal:[[1,'broom'],[1,'broom']]}),M({n:4,hal:[[0,'chloor'],[1,'chloor'],[2,'chloor']]})]
+  },
+  {
+    title:'Alkaanaminen',
+    sub:'Een of meer NH\u2082-groepen als hoofdgroep.',
+    bullets:[
+      'NH\u2082-groep → uitgang <b>-amine</b>, met het nummer van de C waar de NH\u2082 aan zit: <i>propaan-1-amine</i>, <i>butaan-2-amine</i>.',
+      'De aminegroep krijgt het laagste nummer.',
+      'Twee NH\u2082-groepen → <b>-diamine</b>: <i>hexaan-1,4-diamine</i>, <i>ethaan-1,2-diamine</i>.',
+      'Een halogeen erbij blijft voorvoegsel: <i>3-broompropaan-1-amine</i>.'
+    ],
+    ex:[M({n:3,nh2:[1]}),M({n:6,nh2:[0,3]}),M({n:3,nh2:[0],hal:[[2,'broom']]})]
+  }
+];
+
+(function buildUitleg(){
+  var host=document.getElementById('uitlegHost');
+  var html='';
+  CLASSES.forEach(function(c){
+    html+='<div class="card"><h2>'+c.title+'</h2><p class="small">'+c.sub+'</p>'+
+      '<ul>'+c.bullets.map(function(b){return '<li>'+b+'</li>';}).join('')+'</ul>'+
+      '<div class="exrow">'+c.ex.map(function(m){
+        return '<div class="ex">'+svgFor(m)+'<div class="cap">'+esc(nameOf(m))+'</div></div>';
+      }).join('')+'</div></div>';
+  });
+  html+='<div class="card"><div class="tip"><b>Tip:</b> gebruik bij elk molecuul hetzelfde rijtje — hoofdgroep, stam, uitgang, nummeren, voorvoegsels. Zo vergeet je de -aan- niet en krijg je de nummers op de juiste plek.</div></div>';
+  host.innerHTML=html;
+})();
+
+/* ============================================================
+   7. OEFENMODUS
+   ============================================================ */
+var state={mode:'mc-naam',filter:'alles',cur:null,last:null,opts:null,answered:false,asked:0,good:0,streak:0};
+
+var CHIPS=[['alles','Alles'],['alkanen','Alkanen'],['alkenen','Alkenen'],['carbonzuren','Carbonzuren'],['alkanolen','Alkanolen'],['halogeenalkanen','Halogeenalkanen'],['alkaanaminen','Alkaanaminen']];
+(function buildChips(){
+  var host=document.getElementById('chips');
+  host.innerHTML=CHIPS.map(function(c){
+    return '<button data-filter="'+c[0]+'"'+(c[0]==='alles'?' class="active"':'')+'>'+c[1]+'</button>';
+  }).join('');
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-filter]');
+    if(!b)return;
+    state.filter=b.getAttribute('data-filter');
+    Array.prototype.forEach.call(host.querySelectorAll('button'),function(x){x.classList.toggle('active',x===b);});
+    newQuestion();
+  });
+})();
+
+var modesEl=document.getElementById('modes');
+modesEl.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-mode]');
+  if(!b)return;
+  state.mode=b.getAttribute('data-mode');
+  Array.prototype.forEach.call(modesEl.querySelectorAll('button'),function(x){x.classList.toggle('active',x===b);});
+  newQuestion();
+});
+
+function pool(){
+  if(state.filter==='alles')return POOL;
+  return POOL.filter(function(m){return classes(m).indexOf(state.filter)>=0;});
+}
+function updateScore(){
+  document.getElementById('score').innerHTML='Goed <b>'+state.good+'</b> / '+state.asked+' · reeks <b>'+state.streak+'</b>';
+}
+
+var qbox=document.getElementById('qbox');
+var verdict=document.getElementById('verdict');
+var expl=document.getElementById('expl');
+
+function newQuestion(){
+  var list=pool();
+  if(!list.length)return;
+  var cand=list[Math.floor(Math.random()*list.length)],guard=0;
+  while(state.last&&nameOf(cand)===state.last&&guard++<25){
+    cand=list[Math.floor(Math.random()*list.length)];
+  }
+  state.cur=cand; state.last=nameOf(cand);
+  state.answered=false; state.opts=null;
+  verdict.className='verdict'; verdict.innerHTML='';
+  expl.className='expl'; expl.innerHTML='';
+  renderQ();
+}
+
+function renderQ(){
+  var m=state.cur,mode=state.mode,html='',i;
+  if(mode==='mc-naam'){
+    var opts=shuffled([nameOf(m)].concat(distractorNames(m,3)));
+    state.opts=opts.map(function(nm){return {name:nm,mol:null,correct:norm(nm)===norm(nameOf(m))};});
+    html='<p class="qhead">Welke systematische naam hoort bij deze structuurformule?</p>'+
+      '<div class="qstruct">'+svgFor(m)+'</div><div class="opts" id="optwrap">';
+    state.opts.forEach(function(o,ix){
+      html+='<button class="opt" data-i="'+ix+'"><span class="k">'+'abcd'[ix]+'</span><span class="t">'+esc(o.name)+'</span></button>';
+    });
+    html+='</div>';
+  } else if(mode==='mc-struct'){
+    var mols=[m].concat(distractorMols(m,3));
+    state.opts=shuffled(mols.map(function(x){return {name:nameOf(x),mol:x,correct:norm(nameOf(x))===norm(nameOf(m))};}));
+    html='<p class="qhead">Welke structuurformule hoort bij <span class="nm-inline">'+esc(nameOf(m))+'</span>?</p>'+
+      '<div class="opts grid" id="optwrap">';
+    state.opts.forEach(function(o,ix){
+      html+='<button class="opt struct" data-i="'+ix+'"><span class="k">'+'abcd'[ix]+'</span>'+svgFor(o.mol)+'</button>';
+    });
+    html+='</div>';
+  } else {
+    html='<p class="qhead">Typ de systematische naam bij deze structuurformule.</p>'+
+      '<div class="qstruct">'+svgFor(m)+'</div>'+
+      '<div class="typebar"><input id="typein" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="bijv. 2-broompropaan">'+
+      '<button class="primary" id="typebtn" type="button">Controleer</button></div>';
+  }
+  qbox.innerHTML=html;
+
+  var wrap=document.getElementById('optwrap');
+  if(wrap){
+    wrap.addEventListener('click',function(e){
+      var b=e.target.closest('button.opt');
+      if(!b||state.answered)return;
+      answerChoice(parseInt(b.getAttribute('data-i'),10));
+    });
+  }
+  if(mode==='type'){
+    var inp=document.getElementById('typein');
+    var btn=document.getElementById('typebtn');
+    var go=function(){
+      if(state.answered)return;
+      answerTyped(inp.value);
+    };
+    btn.addEventListener('click',go);
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+    inp.focus();
+  }
+}
+
+function markOpts(chosen){
+  var wrap=document.getElementById('optwrap');
+  if(!wrap)return;
+  Array.prototype.forEach.call(wrap.querySelectorAll('button.opt'),function(b){
+    var i=parseInt(b.getAttribute('data-i'),10);
+    b.disabled=true;
+    if(state.opts[i].correct)b.classList.add('correct');
+    if(i===chosen&&!state.opts[i].correct)b.classList.add('wrong');
+  });
+}
+
+function answerChoice(i){
+  var correct=state.opts[i].correct;
+  state.answered=true;
+  markOpts(i);
+  showResult(correct,correct?'':'Helaas, dat is niet de juiste naam.','');
+}
+
+function answerTyped(value){
+  var m=state.cur,typed=String(value||'').trim();
+  if(!typed)return;
+  var acc=accepts(m);
+  var hit=acc[norm(typed)]!==undefined;
+  state.answered=true;
+  if(hit){
+    var exact=norm(typed)===norm(nameOf(m));
+    showResult(true,'',exact?'':'Goed! Let op de schrijfwijze: <span class="nm-inline">'+esc(nameOf(m))+'</span>.');
+  } else {
+    var other=(dirOf(m)===0)?1:0;
+    var alt=nameTyped(m,other,false);
+    var msg='De juiste naam is <span class="nm-inline">'+esc(nameOf(m))+'</span>.';
+    if(norm(typed)===norm(alt)){
+      msg='Je hebt de keten vanaf de verkeerde kant genummerd. '+msg;
+    }
+    showResult(false,msg,'');
+  }
+}
+
+function showResult(ok,sub,extra){
+  state.asked++;
+  if(ok){state.good++;state.streak++;}else{state.streak=0;}
+  updateScore();
+  verdict.className='verdict '+(ok?'ok':'no');
+  verdict.innerHTML=(ok?'Goed!':'Niet goed')+(sub?'<small>'+sub+'</small>':'')+(extra?'<small>'+extra+'</small>':'');
+  expl.className='expl show';
+  expl.innerHTML=explHTML(state.cur);
+}
+
+document.getElementById('nextbtn').addEventListener('click',newQuestion);
+document.getElementById('resetbtn').addEventListener('click',function(){
+  state.asked=0;state.good=0;state.streak=0;updateScore();
+});
+
+/* ============================================================
+   8. OPGAVEN UIT HET DOCUMENT
+   ============================================================ */
+var OPG1=[
+  M({n:3,acid:true}),
+  M({n:4,oh:[0,2]}),
+  M({n:5,hal:[[1,'broom'],[1,'broom']]}),
+  M({n:3,nh2:[0]}),
+  M({n:4,db:[0],hal:[[2,'chloor']]}),
+  M({n:5,db:[0,2]}),
+  M({n:5,oh:[0],hal:[[1,'broom'],[2,'broom']]}),
+  M({n:4,hal:[[0,'chloor'],[1,'chloor'],[2,'chloor']]})
+];
+var OPG2=[
+  M({n:1,acid:true}),
+  M({n:6,nh2:[0,3]}),
+  M({n:5,db:[0,3]}),
+  M({n:3,oh:[0,1,2]}),
+  M({n:3,oh:[1]}),
+  M({n:1,hal:[[0,'broom'],[0,'broom']]})
+];
+
+(function buildDoc(){
+  var h1='',h2='';
+  OPG1.forEach(function(m,i){
+    h1+='<div class="docitem" data-doc="1">'+
+      '<div class="head"><span class="ltr">'+'abcdefgh'[i]+'</span><span>Geef de systematische naam</span></div>'+
+      '<div>'+svgFor(m)+'</div>'+
+      '<div style="text-align:center"><button class="reveal" type="button">Toon antwoord</button></div>'+
+      '<div class="body"><div class="expl show">'+explHTML(m)+'</div></div>'+
+      '</div>';
+  });
+  OPG2.forEach(function(m,i){
+    h2+='<div class="docitem" data-doc="2">'+
+      '<div class="head"><span class="ltr">'+(i+1)+'</span><span>'+esc(nameOf(m))+'</span></div>'+
+      '<div><button class="reveal" type="button">Toon structuurformule</button></div>'+
+      '<div class="body"><div class="ex">'+svgFor(m,{numbers:true})+'<div class="cap">'+esc(nameOf(m))+'</div></div>'+
+      '<ul style="margin-top:10px">'+stepsHTML(m)+'</ul></div>'+
+      '</div>';
+  });
+  document.getElementById('opg1').innerHTML=h1;
+  document.getElementById('opg2').innerHTML=h2;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button.reveal');
+    if(!b)return;
+    var card=b.closest('.docitem');
+    card.classList.toggle('open');
+    b.textContent=card.classList.contains('open')?'Verberg antwoord':'Toon antwoord';
+  });
+})();
+
+/* ============================================================
+   9. START
+   ============================================================ */
+updateScore();
+newQuestion();
+</script>
+</body>
+</html>
